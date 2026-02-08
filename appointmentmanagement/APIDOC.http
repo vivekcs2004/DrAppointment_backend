@@ -1,0 +1,63 @@
+#signup
+###
+POST http://127.0.0.1:8000/register/ 
+Content-Type: application/json
+
+{
+    "username":"django",
+    "email":"django@gmail.com",
+    "password":"password@123"
+}
+
+###
+POST http://127.0.0.1:8000/appointment/
+Content-Type: application/json
+Authorization: Basic django:password@123
+
+{
+  "patient_name": "Asha Devi",
+  "doctor_name": "Dr. Priya",
+  "department": "Pediatrics",
+  "appointment_date": "2026-02-18",
+  "appointment_time": "11:45:00",
+  "status": "Scheduled"
+}
+
+
+#list
+###
+GET http://127.0.0.1:8000/appointment/
+Accept:application/json
+Authorization: Basic django:password@123
+
+# api call for retrieve appointment
+###
+GET http://127.0.0.1:8000/appointment/2/
+Accept: application/json
+Authorization: Basic django:password@123
+
+
+# api call for update appointment
+###
+PUT http://127.0.0.1:8000/appointment/2/
+Content-Type: application/json
+Authorization: Basic django:password@123
+
+{
+ 
+  "patient_name": "Meera",
+  "doctor_name": "Dr. Joseph",
+  "department": "Cardiology",
+  "appointment_date": "2026-02-12",
+  "appointment_time": "14:00:00",
+  "status": "Scheduled"
+ 
+}
+
+
+# api call for delete appointment
+###
+DELETE http://127.0.0.1:8000/appointment/3/
+Authorization: Basic django:password@123
+
+
